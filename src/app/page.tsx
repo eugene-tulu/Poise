@@ -45,7 +45,7 @@ const faqs = [
   },
   {
     q: "How far ahead should we book?",
-    a: "2026–2027 dates are open now, and good Saturdays go first. But if your date is sooner, ask anyway — we've been brought in at the last minute and still pulled it off.",
+    a: "2027 dates are open now, and good Saturdays go first. But if your date is sooner, ask anyway — we've been brought in at the last minute and still pulled it off.",
   },
   {
     q: "Do you only do weddings?",
@@ -59,19 +59,19 @@ export default function Home() {
       {/* ── Header ─────────────────────────────── */}
       <header className="sticky top-0 z-40 border-b border-[#e9d9b0]/80 bg-[#fdf8f0]/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 sm:px-8">
-          <a href="#top" className="leading-none">
-            <span className="font-serif text-xl tracking-wide sm:text-2xl">
-              POISE <span className="gold-text font-script text-3xl sm:text-4xl">&amp;</span> DASH
+          <a href="#top" className="shrink-0 leading-none">
+            <span className="font-serif text-lg whitespace-nowrap tracking-wide md:text-xl lg:text-2xl">
+              POISE <span className="gold-text font-script text-2xl md:text-3xl lg:text-4xl">&amp;</span> DASH
             </span>
             <span className="mt-1 block font-sans text-[9px] tracking-[0.42em] text-[#977422]">EVENTS KE</span>
           </a>
-          <nav className="hidden items-center gap-8 font-sans text-[13px] font-medium tracking-[0.14em] uppercase text-[#6b5d45] md:flex">
+          <nav className="hidden items-center gap-6 font-sans text-[12px] font-medium tracking-[0.12em] whitespace-nowrap uppercase text-[#6b5d45] lg:flex lg:gap-8 lg:text-[13px] lg:tracking-[0.14em]">
             <a href="#seamless" className="hover:text-[#977422]">The day</a>
             <a href="#services" className="hover:text-[#977422]">Services</a>
             <a href="#love" className="hover:text-[#977422]">Kind words</a>
             <a href="#faq" className="hover:text-[#977422]">Questions</a>
           </nav>
-          <a href="#book" className="rounded-full border border-[#b8912f] bg-[#b8912f] px-5 py-2.5 font-sans text-[13px] font-semibold tracking-[0.12em] uppercase text-white transition hover:bg-[#977422]">
+          <a href="#book" className="shrink-0 rounded-full border border-[#b8912f] bg-[#b8912f] px-4 py-2.5 font-sans text-[12px] font-semibold tracking-[0.1em] whitespace-nowrap uppercase text-white transition hover:bg-[#977422] md:px-5 md:text-[13px] md:tracking-[0.12em]">
             Check your date
           </a>
         </div>
@@ -81,7 +81,7 @@ export default function Home() {
       <section id="top" className="silk relative overflow-hidden">
         <div className="mx-auto max-w-6xl px-5 pt-16 pb-20 text-center sm:px-8 sm:pt-24">
           <p className="font-sans text-[11px] font-semibold tracking-[0.4em] uppercase text-[#977422]">
-            Nairobi · Kenya — bookings open for 2026–2027
+            Nairobi · Kenya — bookings open for 2027
           </p>
           <h1 className="mx-auto mt-6 max-w-4xl font-serif text-5xl leading-[1.05] font-medium sm:text-7xl">
             You should be a guest
@@ -256,7 +256,7 @@ export default function Home() {
       <section id="book" className="silk scroll-mt-24 border-t border-[#e9d9b0] py-20">
         <div className="mx-auto grid max-w-6xl items-start gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.1fr]">
           <div>
-            <p className="font-script text-4xl text-[#b8912f]">2026–2027 bookings open</p>
+            <p className="font-script text-4xl text-[#b8912f]">2027 bookings now open</p>
             <h2 className="mt-3 font-serif text-4xl leading-tight font-medium sm:text-5xl">
               Let&apos;s make your special moments unforgettable.
             </h2>

@@ -2,8 +2,10 @@
 
 import { useMemo, useState } from "react";
 
-/* TODO (sell step): replace with Poise & Dash's real WhatsApp number, e.g. "2547XXXXXXXX" */
-const WHATSAPP_NUMBER = "254700000000";
+/* Instagram DM deep link — opens a direct message thread with @poiseanddashke.
+   Instagram does not support pre-filling DM text via URL, so the enquiry is
+   copied to the clipboard on submit and the client pastes it into the DM. */
+const IG_DM_URL = "https://ig.me/m/poiseanddashke";
 
 type EventType = "Wedding" | "Traditional wedding" | "Baby shower" | "Birthday / milestone" | "Corporate / other";
 
@@ -23,6 +25,7 @@ export default function BookingForm() {
   const [guests, setGuests] = useState("50–100");
   const [note, setNote] = useState("");
   const [sent, setSent] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const message = useMemo(() => {
     const lines = [
@@ -37,12 +40,16 @@ export default function BookingForm() {
     return lines.join("\n");
   }, [name, type, date, guests, note]);
 
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    try {
+      await navigator.clipboard.writeText(message);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
     setSent(true);
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    window.open(IG_DM_URL, "_blank", "noopener,noreferrer");
   }
 
   const inputCls =
@@ -62,7 +69,7 @@ export default function BookingForm() {
           <input id="name" required value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Wanjiru Kamau" className={`${inputCls} mt-2`} />
         </div>
         <div>
-          <label htmlFor="phone" className={labelCls}>Phone / WhatsApp</label>
+          <label htmlFor="phone" className={labelCls}>Phone number</label>
           <input id="phone" required type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="07xx xxx xxx" className={`${inputCls} mt-2`} />
         </div>
         <div>
@@ -105,16 +112,21 @@ export default function BookingForm() {
       </div>
 
       <button type="submit" className="mt-6 w-full rounded-full bg-[#1a1512] px-6 py-4 font-sans text-sm font-semibold tracking-[0.14em] uppercase text-white transition hover:bg-[#b8912f]">
-        Send enquiry on WhatsApp →
+        Send enquiry via Instagram DM →
       </button>
       <p className="mt-3 text-center font-sans text-xs text-[#8a7a5c]">
-        Opens WhatsApp with your details pre-filled. Prefer to just talk?{" "}
-        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#977422] underline underline-offset-2">Message us directly</a>
+        We&apos;ll copy your enquiry and open Instagram — just paste it into the DM and send.{" "}
+        <a href={IG_DM_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#977422] underline underline-offset-2">Open DM directly</a>
       </p>
       {sent && (
         <p className="mt-4 rounded-lg bg-[#fdf3d7] px-4 py-3 font-sans text-sm text-[#6b5516]" role="status">
-          Karibu — we&apos;ve opened WhatsApp for you. If nothing popped up, tap “Message us directly” above.
+          {copied
+            ? "Karibu — your enquiry is copied and Instagram is open. Paste it into the DM and hit send."
+            : "Karibu — Instagram is open. Paste your enquiry into the DM and hit send; if paste fails, copy the text shown below."}
         </p>
+      )}
+      {sent && !copied && (
+        <pre className="mt-3 max-h-40 overflow-auto rounded-lg border border-[#d8c49a] bg-white/80 px-4 py-3 font-sans text-[13px] whitespace-pre-wrap text-[#4a3f30]">{message}</pre>
       )}
     </form>
   );

@@ -17,19 +17,19 @@ const script = Great_Vibes({
 export const metadata: Metadata = {
   title: "Poise & Dash Events KE — Delivering Seamless Events, Nairobi",
   description:
-    "Weddings, traditional ceremonies & celebrations planned so you can actually enjoy your day. 2026–2027 bookings now open. Nairobi, Kenya.",
+    "Weddings, traditional ceremonies & celebrations planned so you can actually enjoy your day. 2027 bookings now open. Nairobi, Kenya.",
   metadataBase: new URL("https://poiseanddash.co.ke"),
   openGraph: {
     title: "Poise & Dash Events KE — Delivering Seamless Events",
     description:
-      "You should be a guest at your own wedding. 2026–2027 bookings now open. Nairobi, Kenya.",
+      "You should be a guest at your own wedding. 2027 bookings now open. Nairobi, Kenya.",
     images: ["/og-poise.jpg"],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Poise & Dash Events KE",
-    description: "Delivering seamless events — so you can be present for your own day. 2026–2027 bookings open.",
+    description: "Delivering seamless events — so you can be present for your own day. 2027 bookings now open.",
     images: ["/og-poise.jpg"],
   },
 };
