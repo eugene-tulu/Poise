@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-playfair);
+  --font-script: var(--font-script);
+  --color-cream: #fdf8f0;
+  --color-ink: #1a1512;
+  --color-gold: #b8912f;
+  --color-gold-deep: #977422;
+  --color-gold-soft: #e9d9b0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: ui-serif, Georgia, serif;
+}
+
+/* Champagne silk sheen, borrowed from the IG creative */
+.silk {
+  background:
+    radial-gradient(1100px 500px at 15% 10%, rgba(255, 255, 255, 0.9), transparent 60%),
+    radial-gradient(900px 600px at 85% 90%, rgba(233, 217, 176, 0.55), transparent 60%),
+    linear-gradient(115deg, #f6ecd7 0%, #fdf8f0 35%, #f3e7cf 65%, #fdf8f0 100%);
+}
+
+.gold-text {
+  background: linear-gradient(180deg, #d4af5a 0%, #b8912f 45%, #8a6d1f 70%, #c9a544 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #b8912f, transparent);
+}
